@@ -551,6 +551,9 @@
 
 .portfolio-site .portfolio-home-project-card {
   position: relative;
+  display: flex;
+  height: 100%;
+  flex-direction: column;
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: 1.35rem;
@@ -681,6 +684,7 @@
 
 .portfolio-site .portfolio-home-project-body {
   display: flex;
+  flex: 1;
   min-height: 17.5rem;
   flex-direction: column;
   padding: clamp(1.25rem, 2.4vw, 1.75rem);
