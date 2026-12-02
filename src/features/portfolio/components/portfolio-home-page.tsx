@@ -21,7 +21,7 @@ export function PortfolioHomePage({
         className="portfolio-home-hero relative isolate grid min-h-[min(820px,calc(100svh-5rem))] items-center gap-8 overflow-hidden py-16 sm:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:py-24"
       >
         <div className="portfolio-hero-art absolute inset-y-8 right-0 -z-10 hidden w-[53%] rounded-[2.5rem] lg:block" />
-        <div className="relative z-10 py-4">
+        <div className="portfolio-home-hero-copy relative z-10 py-4">
           <p className="portfolio-eyebrow">
             <span aria-hidden="true" className="portfolio-eyebrow-mark" />A
             personal portfolio / work &amp; writing
@@ -64,7 +64,7 @@ export function PortfolioHomePage({
 
         <div
           aria-label="Abstract artwork representing ideas taking shape"
-          className="portfolio-hero-art relative isolate flex min-h-[22rem] items-end overflow-hidden rounded-[2rem] p-6 sm:min-h-[30rem] sm:p-9 lg:min-h-[34rem]"
+          className="portfolio-home-hero-visual portfolio-hero-art relative isolate flex min-h-[22rem] items-end overflow-hidden rounded-[2rem] p-6 sm:min-h-[30rem] sm:p-9 lg:min-h-[34rem]"
           role="img"
         >
           <svg

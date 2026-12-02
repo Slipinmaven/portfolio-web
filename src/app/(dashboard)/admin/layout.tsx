@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 
+import "@/features/admin/styles/admin-motion.css";
+
 import { AdminSessionGuard } from "@/features/admin/components/admin-session-guard";
 import { AdminLayout } from "@/features/admin/components/admin-layout";
 

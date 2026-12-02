@@ -74,8 +74,10 @@ function highlightCodeBlock(
 
 export function MarkdownContent({
   html,
+  showTableOfContents = false,
 }: {
   html: string;
+  showTableOfContents?: boolean;
 }) {
   const normalizedHtml = html.replace(
     literalCodeFencePattern,
@@ -114,6 +116,9 @@ export function MarkdownContent({
   );
 
   return (
-    <MarkdownContentClient html={enhancedHtml} />
+    <MarkdownContentClient
+      html={enhancedHtml}
+      showTableOfContents={showTableOfContents}
+    />
   );
 }

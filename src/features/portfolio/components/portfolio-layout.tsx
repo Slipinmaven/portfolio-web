@@ -8,6 +8,7 @@ import type { SiteLinkPlatform } from "@/features/site-settings/api/site-setting
 import { SiteLinkIcon } from "@/features/site-settings/components/site-link-icon";
 import type { NavigationMenu, NavigationPublicItem } from "@/features/navigation/api/navigation-api";
 import { MobileBottomNavigation } from "@/features/portfolio/components/mobile-bottom-navigation";
+import { DesktopNavigationLinks } from "@/features/portfolio/components/desktop-navigation-links";
 
 function mediaContentUrl(mediaId: string): string {
   return new URL(
@@ -156,60 +157,14 @@ export function PortfolioLayout({
             </span>
           </Link>
           {headerItems.length > 0 && (
-            <div className="portfolio-nav-links hidden w-full items-center gap-5 text-xs font-medium sm:gap-7 sm:text-sm lg:flex lg:w-auto">
-              {headerItems.map((item) =>
-                item.children.length > 0 ? (
-                  <details
-                    key={item.id}
-                    className="portfolio-nav-dropdown shrink-0"
-                  >
-                    <summary className="portfolio-nav-dropdown-trigger">
-                      {item.label}
-                      <svg
-                        aria-hidden="true"
-                        fill="none"
-                        height="12"
-                        viewBox="0 0 16 16"
-                        width="12"
-                      >
-                        <path
-                          d="m4 6 4 4 4-4"
-                          stroke="currentColor"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth="1.5"
-                        />
-                      </svg>
-                    </summary>
-                    <div className="portfolio-nav-dropdown-menu">
-                      {item.children.map((child) =>
-                        child.href ? (
-                          <Link
-                            key={child.id}
-                            className="portfolio-nav-dropdown-item"
-                            href={child.href}
-                          >
-                            {child.label}
-                          </Link>
-                        ) : null,
-                      )}
-                    </div>
-                  </details>
-                ) : item.href ? (
-                  <Link
-                    key={item.id}
-                    className="portfolio-nav-link shrink-0"
-                    href={item.href}
-                  >
-                    {item.label}
-                  </Link>
-                ) : null,
-              )}
-            </div>
+            <DesktopNavigationLinks items={headerItems} />
           )}
         </nav>
       </header>
-      <main id="main-content" className="flex-1 pb-20 md:pb-0">
+      <main
+        id="main-content"
+        className={`flex-1 ${footerItems.length > 0 ? "pb-0" : "pb-20"} md:pb-0`}
+      >
         {children}
       </main>
       <MobileBottomNavigation items={mobileItems} />
@@ -221,7 +176,7 @@ export function PortfolioLayout({
                 <section
                   key={section.id}
                   className={
-                    index === footerItems.length - 1
+                    index === 0 || index === footerItems.length - 1
                       ? "col-span-2 flex min-w-0 flex-col gap-3 sm:col-span-1"
                       : "flex min-w-0 flex-col gap-3"
                   }

@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { mediaAssetUrl } from "@/features/media/api/media-api";
 import { MarkdownContent } from "@/features/posts/components/markdown-content";
+import { ProjectScrollReveal } from "./project-scroll-reveal";
 import type {
   PublicProject,
   PublicProjectMedia,
@@ -146,6 +147,7 @@ export function PublicProjectPage({ project }: { project: PublicProject }) {
     project.overview_html,
     project.media,
   );
+  const overviewHasHeadings = /<h[1-6]\b/i.test(overviewHtml);
   const demoUrl = externalUrl(project.demo_url);
   const githubUrl = externalUrl(project.github_url);
   const developmentStatus = project.development_status
@@ -166,6 +168,7 @@ export function PublicProjectPage({ project }: { project: PublicProject }) {
 
   return (
     <article className="portfolio-writing-page portfolio-project-page mx-auto w-full max-w-[1600px] px-4 pb-20 pt-8 sm:px-7 sm:pt-12 lg:px-12 lg:pt-14">
+      <ProjectScrollReveal projectSlug={project.slug} />
       <Link className="portfolio-project-back-link" href="/projects">
         <span aria-hidden="true">←</span>
         <span>All work</span>
@@ -265,7 +268,9 @@ export function PublicProjectPage({ project }: { project: PublicProject }) {
         {project.overview_html && (
           <section
             aria-label="Project overview"
-            className="portfolio-project-story mt-16 sm:mt-20"
+            className={`portfolio-project-story mt-16 sm:mt-20${
+              overviewHasHeadings ? " portfolio-project-story-with-toc" : ""
+            }`}
           >
             <div className="portfolio-project-section-label">
               <p className="portfolio-eyebrow">
@@ -273,7 +278,7 @@ export function PublicProjectPage({ project }: { project: PublicProject }) {
                 01 <span aria-hidden="true">/</span> The story
               </p>
             </div>
-            <MarkdownContent html={overviewHtml} />
+            <MarkdownContent html={overviewHtml} showTableOfContents />
           </section>
         )}
 

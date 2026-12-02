@@ -170,6 +170,7 @@ function HeroSection({
     hasBackgroundImage || (mode === "public" && !isDesignedAboutHero);
   const HeadingTag =
     isAboutPage || (mode === "public" && isHomepage) ? "h1" : "h2";
+  const headline = block.headline || "Your headline";
 
   return (
     <section
@@ -247,25 +248,23 @@ function HeroSection({
                 }`
         }
       >
-        <p
-          className={
-            isDesignedHomeHero
-              ? "portfolio-home-hero-kicker portfolio-eyebrow"
-              : isDesignedAboutHero
+        {!isDesignedHomeHero && (
+          <p
+            className={
+              isDesignedAboutHero
                 ? "portfolio-about-feature-kicker portfolio-eyebrow"
                 : `text-xs font-semibold uppercase tracking-[0.2em] ${
                     useLightText ? "text-white/75" : "text-muted"
                   }`
-          }
-        >
-          {isDesignedAboutHero
-            ? `Profile / ${aboutPageTitle || "About"}`
-            : previewOnly
-            ? "Page introduction · preview"
-            : isDesignedHomeHero
-              ? "The opening / page 01"
-              : "Page introduction"}
-        </p>
+            }
+          >
+            {isDesignedAboutHero
+              ? `Profile / ${aboutPageTitle || "About"}`
+              : previewOnly
+                ? "Page introduction · preview"
+                : "Page introduction"}
+          </p>
+        )}
         <HeadingTag
           className={
             isDesignedHomeHero
@@ -276,7 +275,15 @@ function HeroSection({
           }
           id={`page-hero-${block.id}`}
         >
-          {block.headline || "Your headline"}
+            {headline.split(/(\S+-\S+)/g).map((part, index) =>
+              part.includes("-") ? (
+                <span className="portfolio-home-headline-word" key={index}>
+                  {part}
+                </span>
+              ) : (
+                part
+              ),
+            )}
         </HeadingTag>
         {isDesignedAboutHero && aboutPageSummary && (
           <p className="portfolio-about-feature-summary">{aboutPageSummary}</p>
@@ -666,46 +673,56 @@ function ProjectGridSection({
                       {project.short_description}
                     </p>
                     <div className="portfolio-home-project-actions">
-                    {previewOnly ? (
-                      <>
-                        <span className="text-muted">Project details</span>
-                        {project.demo_url && (
-                          <span className="text-muted">Live demo</span>
-                        )}
-                        {project.github_url && (
-                          <span className="text-muted">Source code</span>
-                        )}
-                      </>
-                    ) : (
-                      <>
-                        <Link
-                          className="underline underline-offset-4"
-                          href={`/projects/${encodeURIComponent(project.slug)}`}
-                        >
-                          Project details
-                        </Link>
-                        {project.demo_url && (
-                          <a
-                            className="underline underline-offset-4"
-                            href={project.demo_url}
-                            rel="noreferrer"
-                            target="_blank"
+                      {previewOnly ? (
+                        <>
+                          <span className="text-muted">Project details</span>
+                          {project.demo_url && (
+                            <span className="text-muted">Live demo</span>
+                          )}
+                          {project.github_url && (
+                            <span className="text-muted">Source code</span>
+                          )}
+                        </>
+                      ) : (
+                        <>
+                          <Link
+                            aria-label={`View ${project.title} project details`}
+                            className="portfolio-home-project-action portfolio-home-project-action-primary"
+                            href={`/projects/${encodeURIComponent(project.slug)}`}
                           >
-                            Live demo
-                          </a>
-                        )}
-                        {project.github_url && (
-                          <a
-                            className="underline underline-offset-4"
-                            href={project.github_url}
-                            rel="noreferrer"
-                            target="_blank"
-                          >
-                            Source code
-                          </a>
-                        )}
-                      </>
-                    )}
+                            Project details
+                            <span aria-hidden="true">→</span>
+                          </Link>
+                          {project.demo_url && (
+                            <a
+                              aria-label={`Open ${project.title} live demo in a new tab`}
+                              className="portfolio-home-project-action portfolio-home-project-action-secondary"
+                              href={project.demo_url}
+                              rel="noopener noreferrer"
+                              target="_blank"
+                            >
+                              <span className="portfolio-home-project-action-label">
+                                Live demo
+                              </span>
+                              <span aria-hidden="true">↗</span>
+                            </a>
+                          )}
+                          {project.github_url && (
+                            <a
+                              aria-label={`Open ${project.title} source code in a new tab`}
+                              className="portfolio-home-project-action portfolio-home-project-action-secondary"
+                              href={project.github_url}
+                              rel="noopener noreferrer"
+                              target="_blank"
+                            >
+                              <span className="portfolio-home-project-action-label">
+                                Source code
+                              </span>
+                              <span aria-hidden="true">↗</span>
+                            </a>
+                          )}
+                        </>
+                      )}
                     </div>
                   </div>
                 </article>

@@ -1,0 +1,229 @@
+.portfolio-contact-header {
+  position: relative;
+}
+
+.portfolio-contact-header::after {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: clamp(4rem, 12vw, 9rem);
+  height: 1px;
+  background: var(--accent);
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: portfolio-contact-rule 850ms 260ms cubic-bezier(0.2, 0.7, 0.2, 1)
+    both;
+}
+
+.portfolio-contact-title,
+.portfolio-contact-summary,
+.portfolio-contact-methods .portfolio-contact-section-title,
+.portfolio-contact-social .portfolio-contact-section-title,
+.portfolio-contact-empty {
+  animation: portfolio-contact-rise 720ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.portfolio-contact-title {
+  animation-delay: 70ms;
+}
+
+.portfolio-contact-summary {
+  animation-delay: 160ms;
+}
+
+.portfolio-contact-profile-summary {
+  animation: portfolio-contact-profile-in 780ms 250ms
+    cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.portfolio-contact-avatar {
+  animation: portfolio-contact-avatar-in 780ms 330ms
+    cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.portfolio-contact-profile-copy {
+  animation: portfolio-contact-rise 700ms 360ms
+    cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.portfolio-contact-bio {
+  animation: portfolio-contact-rise 720ms 430ms
+    cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.portfolio-contact-availability {
+  animation: portfolio-contact-rise 680ms 520ms
+    cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.portfolio-contact-availability-mark {
+  animation: portfolio-contact-mark-in 520ms 680ms
+    cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.portfolio-contact-methods .portfolio-contact-section-title {
+  animation-delay: 300ms;
+}
+
+.portfolio-contact-method {
+  animation: portfolio-contact-rise 760ms 390ms
+    cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.portfolio-contact-method:nth-child(2) {
+  animation-delay: 490ms;
+}
+
+.portfolio-contact-social .portfolio-contact-section-title {
+  animation-delay: 590ms;
+}
+
+.portfolio-contact-social-item {
+  animation: portfolio-contact-rise 700ms 670ms
+    cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.portfolio-contact-social-item:nth-child(2) {
+  animation-delay: 740ms;
+}
+
+.portfolio-contact-social-item:nth-child(3) {
+  animation-delay: 810ms;
+}
+
+.portfolio-contact-social-item:nth-child(4) {
+  animation-delay: 880ms;
+}
+
+.portfolio-contact-empty {
+  animation-delay: 430ms;
+}
+
+.portfolio-site .portfolio-contact-link {
+  transition:
+    transform 220ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 220ms ease,
+    border-color 220ms ease,
+    background-color 220ms ease;
+}
+
+.portfolio-site .portfolio-contact-link:hover,
+.portfolio-site .portfolio-contact-link:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgb(0 0 0 / 12%);
+}
+
+.portfolio-contact-icon,
+.portfolio-contact-arrow,
+.portfolio-contact-social-icon {
+  transition: transform 220ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.portfolio-site .portfolio-contact-link:hover .portfolio-contact-icon,
+.portfolio-site .portfolio-contact-link:focus-visible .portfolio-contact-icon {
+  transform: scale(1.06) rotate(-2deg);
+}
+
+.portfolio-site .portfolio-contact-link:hover .portfolio-contact-arrow,
+.portfolio-site .portfolio-contact-link:focus-visible .portfolio-contact-arrow {
+  transform: translate(3px, -2px);
+}
+
+.portfolio-site .portfolio-contact-social-link {
+  transition:
+    transform 200ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    border-color 200ms ease,
+    background-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.portfolio-site .portfolio-contact-social-link:hover,
+.portfolio-site .portfolio-contact-social-link:focus-visible {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--foreground) 34%, var(--border));
+  box-shadow: 0 6px 16px rgb(0 0 0 / 8%);
+}
+
+.portfolio-site
+  .portfolio-contact-social-link:hover
+  .portfolio-contact-social-icon,
+.portfolio-site
+  .portfolio-contact-social-link:focus-visible
+  .portfolio-contact-social-icon {
+  transform: scale(1.06);
+}
+
+@keyframes portfolio-contact-rise {
+  from {
+    filter: blur(4px);
+    opacity: 0;
+    transform: translate3d(0, 1rem, 0);
+  }
+
+  to {
+    filter: blur(0);
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes portfolio-contact-profile-in {
+  from {
+    filter: blur(3px);
+    opacity: 0;
+    transform: translate3d(-1rem, 0, 0);
+  }
+
+  to {
+    filter: blur(0);
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes portfolio-contact-avatar-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.78) rotate(-6deg);
+  }
+
+  72% {
+    opacity: 1;
+    transform: scale(1.04) rotate(1deg);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+  }
+}
+
+@keyframes portfolio-contact-mark-in {
+  from {
+    opacity: 0;
+    transform: scale(0.35);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes portfolio-contact-rule {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-contact-page *,
+  .portfolio-contact-page *::before,
+  .portfolio-contact-page *::after {
+    animation: none !important;
+    filter: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}

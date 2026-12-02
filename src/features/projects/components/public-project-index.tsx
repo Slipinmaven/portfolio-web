@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import { mediaAssetUrl } from "@/features/media/api/media-api";
 import type { PublicProjectSummary } from "@/features/projects/api/public-projects";
@@ -24,6 +24,64 @@ function projectMonogram(title: string): string {
     .toUpperCase();
 }
 
+function revealTargets(targets: HTMLElement[]): () => void {
+  if (
+    targets.length === 0 ||
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+    !("IntersectionObserver" in window)
+  ) {
+    return () => {};
+  }
+
+  const revealOffset = Math.min(112, Math.round(window.innerHeight * 0.14));
+  const revealLine = window.innerHeight - revealOffset;
+  const animationFrames = new Set<number>();
+  const observer = new IntersectionObserver(
+    (entries, currentObserver) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+
+        (entry.target as HTMLElement).dataset.projectIndexReveal = "visible";
+        currentObserver.unobserve(entry.target);
+      });
+    },
+    {
+      threshold: 0,
+      rootMargin: `0px 0px -${revealOffset}px 0px`,
+    },
+  );
+
+  targets.forEach((element, index) => {
+    element.dataset.projectIndexOrder = String(index % 3);
+    element.dataset.projectIndexReveal = "pending";
+
+    if (element.getBoundingClientRect().top < 0) {
+      element.dataset.projectIndexReveal = "visible";
+      return;
+    }
+
+    if (element.getBoundingClientRect().top <= revealLine) {
+      const frame = window.requestAnimationFrame(() => {
+        element.dataset.projectIndexReveal = "visible";
+        animationFrames.delete(frame);
+      });
+      animationFrames.add(frame);
+      return;
+    }
+
+    observer.observe(element);
+  });
+
+  return () => {
+    observer.disconnect();
+    animationFrames.forEach((frame) => window.cancelAnimationFrame(frame));
+    targets.forEach((element) => {
+      delete element.dataset.projectIndexReveal;
+      delete element.dataset.projectIndexOrder;
+    });
+  };
+}
+
 export function PublicProjectIndex({
   projects,
   total,
@@ -34,14 +92,49 @@ export function PublicProjectIndex({
   const [filter, setFilter] = useState<
     "ALL" | "FEATURED" | "COMPLETED" | "IN_PROGRESS" | "PLANNING"
   >("ALL");
+  const indexRef = useRef<HTMLDivElement>(null);
   const visibleProjects = useMemo(() => {
     if (filter === "ALL") return projects;
     if (filter === "FEATURED") return projects.filter((project) => project.is_featured);
     return projects.filter((project) => project.development_status === filter);
   }, [filter, projects]);
 
+  useEffect(() => {
+    const root = indexRef.current;
+    if (!root) return;
+
+    return revealTargets(
+      Array.from(
+        root.querySelectorAll<HTMLElement>(
+          [
+            ".portfolio-project-index-hero > div > .portfolio-eyebrow",
+            ".portfolio-project-index-title",
+            ".portfolio-project-index-intro",
+            ".portfolio-project-index-count",
+            ".portfolio-project-index-section-heading",
+            ".portfolio-project-index-filters",
+            ".portfolio-project-index-empty > *",
+          ].join(", "),
+        ),
+      ),
+    );
+  }, []);
+
+  useEffect(() => {
+    const root = indexRef.current;
+    if (!root) return;
+
+    return revealTargets(
+      Array.from(
+        root.querySelectorAll<HTMLElement>(
+          ".portfolio-project-grid > li, .portfolio-project-index-filter-empty",
+        ),
+      ),
+    );
+  }, [visibleProjects]);
+
   return (
-    <div className="portfolio-project-index">
+    <div className="portfolio-project-index" ref={indexRef}>
       <header className="portfolio-project-index-hero">
         <div>
           <p className="portfolio-eyebrow">Portfolio / 01 — The work</p>

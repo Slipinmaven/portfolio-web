@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 import type { NavigationPublicItem } from "@/features/navigation/api/navigation-api";
+import { isNavigationPathActive } from "@/features/portfolio/components/navigation-path";
 
 function flattenDirectLinks(
   items: NavigationPublicItem[],
@@ -14,11 +15,6 @@ function flattenDirectLinks(
       ? [item]
       : item.children.filter((child) => Boolean(child.href)),
   );
-}
-
-function isActivePath(pathname: string, href: string): boolean {
-  if (href === "/") return pathname === "/";
-  return pathname === href || pathname.startsWith(`${href}/`);
 }
 
 function NavigationIcon({ href }: Readonly<{ href: string }>) {
@@ -133,9 +129,11 @@ export function MobileBottomNavigation({
               <Link
                 key={item.id}
                 aria-current={
-                  isActivePath(pathname, item.href) ? "page" : undefined
+                  isNavigationPathActive(pathname, item.href)
+                    ? "page"
+                    : undefined
                 }
-                className="flex min-h-12 items-center gap-3 rounded-xl px-3 text-sm font-medium text-muted hover:bg-soft-surface hover:text-foreground"
+                className="portfolio-mobile-more-link flex min-h-12 items-center gap-3 rounded-xl px-3 text-sm font-medium text-muted"
                 href={item.href}
                 onClick={() => setMoreOpen(false)}
               >
@@ -162,29 +160,32 @@ export function MobileBottomNavigation({
             )}, minmax(0, 1fr))`,
           }}
         >
-          {primaryLinks.map((item) =>
-            item.href ? (
+          {primaryLinks.map((item) => {
+            if (!item.href) return null;
+            const isActive = isNavigationPathActive(pathname, item.href);
+            return (
               <Link
                 key={item.id}
-                aria-current={
-                  isActivePath(pathname, item.href) ? "page" : undefined
-                }
+                aria-current={isActive ? "page" : undefined}
                 className="group relative flex min-w-0 flex-col items-center justify-center gap-1 px-1 text-center text-[10px] font-semibold text-muted"
                 href={item.href}
               >
-                {isActivePath(pathname, item.href) && (
-                  <span
-                    aria-hidden="true"
-                    className="absolute top-1.5 h-8 w-12 rounded-full bg-soft-surface"
-                  />
-                )}
-                <span aria-hidden="true" className="relative">
+                <span
+                  aria-hidden="true"
+                  className="portfolio-mobile-nav-indicator"
+                />
+                <span
+                  aria-hidden="true"
+                  className="portfolio-mobile-nav-icon relative"
+                >
                   <NavigationIcon href={item.href} />
                 </span>
-                <span className="block max-w-full truncate">{item.label}</span>
+                <span className="portfolio-mobile-nav-label block max-w-full truncate">
+                  {item.label}
+                </span>
               </Link>
-            ) : null,
-          )}
+            );
+          })}
           {overflowLinks.length > 0 && (
             <button
               aria-expanded={moreOpen}

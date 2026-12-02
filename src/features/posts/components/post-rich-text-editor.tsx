@@ -25,6 +25,8 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 
+import "@/features/posts/styles/markdown-editor.css";
+
 import { useAdminMediaAsset } from "@/features/media/hooks/use-admin-media-asset";
 import {
   forgetPendingMediaUpload,

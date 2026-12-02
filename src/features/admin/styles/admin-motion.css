@@ -1,0 +1,112 @@
+.admin-more-panel {
+  transform-origin: bottom center;
+  animation: admin-more-in 180ms ease-out;
+}
+
+.admin-stat-card,
+.admin-action-card {
+  animation: admin-card-in 360ms ease-out both;
+}
+
+.admin-action-card:nth-child(2),
+.admin-stat-card:nth-child(2) {
+  animation-delay: 40ms;
+}
+
+.admin-action-card:nth-child(3),
+.admin-stat-card:nth-child(3) {
+  animation-delay: 80ms;
+}
+
+.admin-action-card:nth-child(4),
+.admin-stat-card:nth-child(4) {
+  animation-delay: 120ms;
+}
+
+.admin-action-card:nth-child(5),
+.admin-stat-card:nth-child(5) {
+  animation-delay: 160ms;
+}
+
+.admin-action-card:nth-child(6) {
+  animation-delay: 200ms;
+}
+
+@keyframes admin-more-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes admin-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.admin-project-card {
+  animation: admin-card-in 320ms ease-out both;
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    background-color 180ms ease;
+}
+
+.admin-project-card:nth-child(2) {
+  animation-delay: 40ms;
+}
+
+.admin-project-card:nth-child(3) {
+  animation-delay: 80ms;
+}
+
+.admin-project-card:nth-child(4) {
+  animation-delay: 120ms;
+}
+
+.admin-editor-section {
+  animation: admin-card-in 340ms ease-out both;
+}
+
+.admin-editor-section:nth-of-type(2) {
+  animation-delay: 50ms;
+}
+
+.admin-editor-section:nth-of-type(3) {
+  animation-delay: 100ms;
+}
+
+.admin-editor-section:nth-of-type(4) {
+  animation-delay: 150ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-more-panel,
+  .admin-stat-card,
+  .admin-action-card,
+  .admin-project-card,
+  .admin-editor-section {
+    animation: none;
+  }
+
+  .admin-stat-card,
+  .admin-action-card {
+    transition-duration: 0ms;
+  }
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--foreground);
+}
+

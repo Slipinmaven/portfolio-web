@@ -121,6 +121,11 @@ src/
 Route files should remain thin. Feature components, browser state, API
 integration, types, and domain behavior belong in `src/features/<feature>/`.
 
+Shared theme and Markdown styles live in `src/app/globals.css`. Portfolio styles
+are grouped by page under `src/features/portfolio/styles/` and loaded by the
+portfolio layout; admin motion and rich-text editor styles live with their
+owning features.
+
 ## Authentication
 
 Access JWTs are kept in memory. Refresh credentials use backend HttpOnly

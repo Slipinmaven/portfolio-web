@@ -39,12 +39,12 @@ function ContactLink({
       : `Open ${siteLinkPlatformLabel(link.platform)}`;
 
   return (
-    <li>
+    <li className="portfolio-contact-method">
       <a
         aria-label={
           link.label ?? `${siteLinkPlatformLabel(link.platform)}: ${description}`
         }
-        className={`group flex min-h-20 items-center gap-4 rounded-2xl border px-4 py-3.5 transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)] ${
+        className={`portfolio-contact-link group flex min-h-20 items-center gap-4 rounded-2xl border px-4 py-3.5 transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)] ${
           primary
             ? "border-accent bg-accent text-[#171717]"
             : "border-border bg-surface text-foreground"
@@ -54,7 +54,7 @@ function ContactLink({
         target={isEmail ? undefined : "_blank"}
       >
         <span
-          className={`grid size-11 shrink-0 place-items-center rounded-xl ${
+          className={`portfolio-contact-icon grid size-11 shrink-0 place-items-center rounded-xl ${
             isEmail ? "bg-background text-foreground" : "bg-white"
           }`}
         >
@@ -70,7 +70,7 @@ function ContactLink({
         </span>
         <span
           aria-hidden="true"
-          className="shrink-0 text-xl transition-transform group-hover:translate-x-1"
+          className="portfolio-contact-arrow shrink-0 text-xl transition-transform group-hover:translate-x-1"
         >
           ↗
         </span>
@@ -101,25 +101,25 @@ export function PublicContactPage({
     .join("");
 
   return (
-    <article className="mx-auto w-full max-w-[1080px] px-5 py-10 sm:px-8 sm:py-12 lg:px-12 lg:py-14">
-      <header className="flex flex-col gap-3 border-b border-border pb-6 sm:flex-row sm:items-end sm:justify-between">
-        <h1 className="portfolio-display break-words text-5xl leading-none sm:text-6xl">
+    <article className="portfolio-contact-page mx-auto w-full max-w-[1080px] px-5 py-10 sm:px-8 sm:py-12 lg:px-12 lg:py-14">
+      <header className="portfolio-contact-header flex flex-col gap-3 border-b border-border pb-6 sm:flex-row sm:items-end sm:justify-between">
+        <h1 className="portfolio-contact-title portfolio-display break-words text-5xl leading-none sm:text-6xl">
           {page.title}
         </h1>
         {page.summary && (
-          <p className="max-w-md text-sm leading-6 text-muted sm:text-right">
+          <p className="portfolio-contact-summary max-w-md text-sm leading-6 text-muted sm:text-right">
             {page.summary}
           </p>
         )}
       </header>
 
-      <div className="grid items-start gap-8 pt-7 sm:pt-9 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] md:gap-12">
+      <div className="portfolio-contact-layout grid items-start gap-8 pt-7 sm:pt-9 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] md:gap-12">
         <section
           aria-labelledby="contact-profile-heading"
-          className="min-w-0"
+          className="portfolio-contact-profile min-w-0"
         >
-          <div className="flex items-center gap-4">
-            <span className="grid size-16 shrink-0 place-items-center overflow-hidden rounded-2xl bg-surface font-serif text-xl text-muted">
+          <div className="portfolio-contact-profile-summary flex items-center gap-4">
+            <span className="portfolio-contact-avatar grid size-16 shrink-0 place-items-center overflow-hidden rounded-2xl bg-surface font-serif text-xl text-muted">
               {settings.profile_image_media_id ? (
                 <Image
                   alt={settings.owner_name}
@@ -133,7 +133,7 @@ export function PublicContactPage({
                 initials || "?"
               )}
             </span>
-            <div className="min-w-0">
+            <div className="portfolio-contact-profile-copy min-w-0">
               <h2
                 className="break-words text-lg font-semibold tracking-tight"
                 id="contact-profile-heading"
@@ -151,27 +151,30 @@ export function PublicContactPage({
           </div>
 
           {settings.owner_bio && (
-            <p className="mt-5 max-w-md text-sm leading-6 text-muted">
+            <p className="portfolio-contact-bio mt-5 max-w-md text-sm leading-6 text-muted">
               {settings.owner_bio}
             </p>
           )}
 
           {settings.availability_note && (
-            <p className="mt-4 inline-flex max-w-full items-start gap-2 rounded-full border border-border bg-surface px-3 py-2 text-sm leading-5">
+            <p className="portfolio-contact-availability mt-4 inline-flex max-w-full items-start gap-2 rounded-full border border-border bg-surface px-3 py-2 text-sm leading-5">
               <span
                 aria-hidden="true"
-                className="mt-1.5 size-2 shrink-0 rounded-full bg-emerald-500"
+                className="portfolio-contact-availability-mark mt-1.5 size-2 shrink-0 rounded-full bg-emerald-500"
               />
               <span>{settings.availability_note}</span>
             </p>
           )}
         </section>
 
-        <div className="min-w-0">
+        <div className="portfolio-contact-actions min-w-0">
           {directContactLinks.length > 0 && (
-            <section aria-labelledby="contact-methods-heading">
+            <section
+              aria-labelledby="contact-methods-heading"
+              className="portfolio-contact-methods"
+            >
               <h2
-                className="text-lg font-semibold tracking-tight"
+                className="portfolio-contact-section-title text-lg font-semibold tracking-tight"
                 id="contact-methods-heading"
               >
                 Get in touch
@@ -191,33 +194,33 @@ export function PublicContactPage({
           {socialLinks.length > 0 && (
             <section
               aria-labelledby="contact-social-heading"
-              className={
+              className={`portfolio-contact-social${
                 directContactLinks.length > 0
-                  ? "mt-7 border-t border-border pt-5"
+                  ? " mt-7 border-t border-border pt-5"
                   : ""
-              }
+              }`}
             >
               <h2
-                className="text-lg font-semibold tracking-tight"
+                className="portfolio-contact-section-title text-lg font-semibold tracking-tight"
                 id="contact-social-heading"
               >
                 Find me online
               </h2>
               <ul className="mt-3 flex flex-wrap gap-2">
                 {socialLinks.map((link) => (
-                  <li key={link.id}>
+                  <li className="portfolio-contact-social-item" key={link.id}>
                     <a
                       aria-label={
                         link.label ??
                         `Open ${siteLinkPlatformLabel(link.platform)} profile`
                       }
-                      className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-surface py-1.5 pl-2 pr-3 text-sm font-medium transition-colors hover:border-foreground/30 hover:bg-background focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)]"
+                      className="portfolio-contact-social-link inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-surface py-1.5 pl-2 pr-3 text-sm font-medium transition-colors hover:border-foreground/30 hover:bg-background focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)]"
                       href={link.url}
                       rel="noopener noreferrer"
                       target="_blank"
                     >
                       <span
-                        className={`grid size-7 shrink-0 place-items-center rounded-full ${
+                        className={`portfolio-contact-social-icon grid size-7 shrink-0 place-items-center rounded-full ${
                           link.platform === "OTHER"
                             ? "bg-background text-foreground"
                             : "bg-white"
@@ -237,7 +240,7 @@ export function PublicContactPage({
           )}
 
           {settings.links.length === 0 && (
-            <p className="rounded-2xl border border-dashed border-border p-5 text-sm leading-6 text-muted">
+            <p className="portfolio-contact-empty rounded-2xl border border-dashed border-border p-5 text-sm leading-6 text-muted">
               Contact links have not been added yet.
             </p>
           )}
