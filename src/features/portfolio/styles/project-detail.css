@@ -61,6 +61,95 @@
   mask-image: linear-gradient(90deg, #000, transparent 85%);
 }
 
+.portfolio-site .portfolio-project-hero-no-cover::before {
+  position: absolute;
+  z-index: 0;
+  inset: 0 44% 0 0;
+  background:
+    radial-gradient(
+      ellipse at 48% 46%,
+      rgb(201 239 92 / 16%),
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse at 8% 100%,
+      rgb(255 255 255 / 5%),
+      transparent 48%
+    );
+  content: "";
+}
+
+.portfolio-site .portfolio-project-hero-artwork {
+  position: absolute;
+  z-index: 2;
+  inset: 0 44% 0 0;
+  display: grid;
+  overflow: hidden;
+  place-items: center;
+  pointer-events: none;
+}
+
+.portfolio-site .portfolio-project-hero-artwork::before,
+.portfolio-site .portfolio-project-hero-artwork::after {
+  position: absolute;
+  border: 1px solid rgb(255 253 246 / 13%);
+  border-radius: 50%;
+  content: "";
+}
+
+.portfolio-site .portfolio-project-hero-artwork::before {
+  width: min(62%, 30rem);
+  aspect-ratio: 1;
+  box-shadow:
+    0 0 0 1.6rem rgb(255 253 246 / 2.5%),
+    0 0 0 3.2rem rgb(255 253 246 / 2%);
+}
+
+.portfolio-site .portfolio-project-hero-artwork::after {
+  right: 12%;
+  bottom: -30%;
+  width: 42%;
+  aspect-ratio: 1;
+  border-color: rgb(201 239 92 / 20%);
+}
+
+.portfolio-site .portfolio-project-hero-monogram {
+  position: relative;
+  z-index: 1;
+  color: color-mix(in srgb, #c9ef5c 44%, #fffdf6);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(12rem, 23vw, 22rem);
+  letter-spacing: -0.14em;
+  line-height: 0.72;
+  text-shadow: 0 1.5rem 3.5rem rgb(0 0 0 / 18%);
+  transform: translateX(-0.06em);
+}
+
+.portfolio-site .portfolio-project-hero-art-caption {
+  position: absolute;
+  bottom: 1.8rem;
+  left: clamp(1.5rem, 4vw, 4rem);
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: rgb(255 253 246 / 62%);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.64rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.portfolio-site .portfolio-project-hero-art-caption::before {
+  width: 1.8rem;
+  height: 1px;
+  background: #c9ef5c;
+  content: "";
+}
+
+.portfolio-site .portfolio-project-hero-no-cover .portfolio-project-hero-content {
+  z-index: 3;
+}
+
 .portfolio-site .portfolio-project-hero-content {
   position: relative;
   z-index: 2;
@@ -466,9 +555,13 @@ html:has(.portfolio-project-page) {
 }
 
 @media (min-width: 1280px) {
+  .portfolio-site .portfolio-project-content {
+    max-width: none;
+  }
+
   .portfolio-site .portfolio-project-story-with-toc {
     display: grid;
-    grid-template-columns: minmax(10rem, 14rem) minmax(0, 1fr);
+    grid-template-columns: minmax(19rem, 22rem) minmax(0, 1fr);
     align-items: start;
     column-gap: clamp(1.25rem, 2vw, 2rem);
   }
@@ -539,6 +632,7 @@ html:has(.portfolio-project-page) {
     min-height: 2.35rem;
     padding: 0.45rem;
     font-size: 0.76rem;
+    white-space: normal;
   }
 
   .portfolio-site .portfolio-project-story-with-toc > .markdown-content {
@@ -909,6 +1003,26 @@ html:has(.portfolio-project-page) {
     background:
       linear-gradient(180deg, rgb(8 13 10 / 48%), rgb(8 13 10 / 18%) 62%, transparent),
       linear-gradient(90deg, rgb(8 13 10 / 24%), transparent 75%);
+  }
+
+  .portfolio-site .portfolio-project-hero-no-cover::before {
+    inset: 0;
+  }
+
+  .portfolio-site .portfolio-project-hero-artwork {
+    inset: 0 0 auto;
+    height: 12.5rem;
+  }
+
+  .portfolio-site .portfolio-project-hero-monogram {
+    font-size: clamp(8rem, 34vw, 12rem);
+    transform: translate(0, 0.25rem);
+  }
+
+  .portfolio-site .portfolio-project-hero-art-caption {
+    bottom: 0.8rem;
+    left: 1rem;
+    font-size: 0.56rem;
   }
 
   .portfolio-site .portfolio-project-hero-topline {

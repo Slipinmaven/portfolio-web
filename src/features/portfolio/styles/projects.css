@@ -175,6 +175,19 @@
   min-width: 0;
 }
 
+.portfolio-site .portfolio-project-index .portfolio-project-card {
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  transition: none;
+}
+
+.portfolio-site .portfolio-project-index .portfolio-project-card:hover {
+  transform: none;
+  box-shadow: none;
+}
+
 .portfolio-site .portfolio-project-card-featured {
   grid-column: 1 / -1;
 }

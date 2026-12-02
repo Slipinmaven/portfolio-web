@@ -153,6 +153,13 @@ export function PublicProjectPage({ project }: { project: PublicProject }) {
   const developmentStatus = project.development_status
     .toLowerCase()
     .replaceAll("_", " ");
+  const projectMonogram = project.title
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((word) => word.charAt(0))
+    .join("")
+    .toUpperCase();
   const publishedDate = project.published_at
     ? new Intl.DateTimeFormat("en", {
         month: "long",
@@ -187,6 +194,19 @@ export function PublicProjectPage({ project }: { project: PublicProject }) {
             src={mediaAssetUrl(cover.file_url)}
             unoptimized
           />
+        )}
+        {!cover && (
+          <div
+            aria-hidden="true"
+            className="portfolio-project-hero-artwork"
+          >
+            <span className="portfolio-project-hero-monogram">
+              {projectMonogram}
+            </span>
+            <span className="portfolio-project-hero-art-caption">
+              Project profile
+            </span>
+          </div>
         )}
         <div aria-hidden="true" className="portfolio-project-hero-scrim" />
         <div className="portfolio-project-hero-content">
