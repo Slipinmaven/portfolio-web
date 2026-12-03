@@ -645,7 +645,7 @@ export function PageEditorPage({ pageId }: { pageId?: string }) {
   }
 
   return (
-    <div className="mx-auto max-w-screen-2xl">
+    <div className="mx-auto max-w-screen-2xl pb-56 md:pb-0">
       <header className="mb-5">
         <Link
           className="inline-flex min-h-9 items-center gap-2 rounded-lg text-sm font-medium text-muted transition-colors hover:text-foreground"
@@ -731,11 +731,21 @@ export function PageEditorPage({ pageId }: { pageId?: string }) {
         <div className="grid min-w-0 gap-5">
           <section className="rounded-2xl border border-border bg-surface p-4 sm:p-6">
             <div className="mb-5 flex flex-wrap items-start justify-between gap-3">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-wide text-muted">
-                  Page setup
-                </p>
-                <h2 className="mt-1 text-lg font-semibold">Details and address</h2>
+              <div className="flex min-w-0 items-start gap-3">
+                <span
+                  aria-hidden="true"
+                  className="grid size-9 shrink-0 place-items-center rounded-xl bg-background font-mono text-xs font-semibold text-muted"
+                >
+                  01
+                </span>
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wide text-muted">
+                    Page setup
+                  </p>
+                  <h2 className="mt-1 text-lg font-semibold">
+                    Details and address
+                  </h2>
+                </div>
               </div>
               {page?.published_at && (
                 <span className="text-xs text-muted">
@@ -744,12 +754,12 @@ export function PageEditorPage({ pageId }: { pageId?: string }) {
                 </span>
               )}
             </div>
-            <div className="grid gap-4 sm:grid-cols-2">
-              <label className="grid gap-1.5 text-sm font-medium">
+            <div className="grid grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] gap-3 sm:gap-4">
+              <label className="flex min-w-0 flex-col gap-1.5 text-sm font-medium">
                 Page title
                 <input
                   autoComplete="off"
-                  className="min-h-12 rounded-xl border border-border bg-background px-3 font-normal outline-none transition focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
+                  className="min-h-11 min-w-0 rounded-xl border border-border bg-background px-3 text-sm font-medium outline-none transition focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] sm:min-h-12 sm:text-lg"
                   maxLength={200}
                   onChange={(event) => {
                     const title = event.target.value;
@@ -764,11 +774,11 @@ export function PageEditorPage({ pageId }: { pageId?: string }) {
                   value={form.title}
                 />
               </label>
-              <label className="grid gap-1.5 text-sm font-medium">
+              <label className="flex min-w-0 flex-col gap-1.5 text-sm font-medium">
                 URL slug
                 <input
                   autoComplete="off"
-                  className="min-h-12 rounded-xl border border-border bg-background px-3 font-mono text-sm font-normal outline-none transition focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] disabled:opacity-60"
+                  className="min-h-11 min-w-0 rounded-xl border border-border bg-background px-3 font-mono text-sm font-normal outline-none transition focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] disabled:opacity-60 sm:min-h-12"
                   disabled={slugIsLocked || isSystemPage}
                   maxLength={120}
                   onChange={(event) =>
@@ -792,7 +802,7 @@ export function PageEditorPage({ pageId }: { pageId?: string }) {
                   </span>
                 )}
               </label>
-              <label className="grid gap-1.5 text-sm font-medium sm:col-span-2">
+              <label className="col-span-2 flex flex-col gap-1.5 text-sm font-medium">
                 Summary
                 <textarea
                   className="min-h-24 resize-y rounded-xl border border-border bg-background px-3 py-2 font-normal outline-none transition focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
@@ -888,6 +898,16 @@ export function PageEditorPage({ pageId }: { pageId?: string }) {
                   This page is archived. Republish it to make it public again.
                 </p>
               )}
+              <label className="grid gap-1.5 text-xs font-medium text-muted">
+                Publish note <span className="font-normal">(optional)</span>
+                <input
+                  className="min-h-10 rounded-xl border border-border bg-surface px-3 text-sm font-normal text-foreground outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
+                  maxLength={300}
+                  onChange={(event) => setChangeNote(event.target.value)}
+                  placeholder="What changed in this revision?"
+                  value={changeNote}
+                />
+              </label>
             </div>
           </section>
           {page && (
@@ -908,31 +928,19 @@ export function PageEditorPage({ pageId }: { pageId?: string }) {
       </div>
 
       <section className="mt-5 hidden rounded-2xl border border-border bg-surface p-4 md:block sm:p-5">
-        <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
-          <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(15rem,0.8fr)] sm:items-end">
-            <div className="flex items-center gap-2 pb-2">
-              <span
-                aria-hidden="true"
-                className={`size-2 shrink-0 rounded-full ${
-                  hasUnsavedChanges
-                    ? "bg-amber-500"
-                    : hasDraft
-                      ? "bg-emerald-500"
-                      : "bg-muted"
-                }`}
-              />
-              <p className="text-sm font-semibold">{saveStateLabel}</p>
-            </div>
-            <label className="grid gap-1.5 text-xs font-medium text-muted">
-              Publish note <span className="font-normal">(optional)</span>
-              <input
-                className="min-h-10 rounded-xl border border-border bg-background px-3 text-sm font-normal text-foreground outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
-                maxLength={300}
-                onChange={(event) => setChangeNote(event.target.value)}
-                placeholder="What changed in this revision?"
-                value={changeNote}
-              />
-            </label>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2">
+            <span
+              aria-hidden="true"
+              className={`size-2 shrink-0 rounded-full ${
+                hasUnsavedChanges
+                  ? "bg-amber-500"
+                  : hasDraft
+                    ? "bg-emerald-500"
+                    : "bg-muted"
+              }`}
+            />
+            <p className="text-sm font-semibold">{saveStateLabel}</p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <button
@@ -982,75 +990,90 @@ export function PageEditorPage({ pageId }: { pageId?: string }) {
               </button>
             )}
           </div>
-          {!canPublish && !isNewPage && (
-            <p className="text-xs text-muted lg:col-start-2">
-              Make a change and save a draft before publishing.
-            </p>
-          )}
         </div>
+        {!canPublish && !isNewPage && (
+          <p className="mt-3 text-xs text-muted">
+            Make a change and save a draft before publishing.
+          </p>
+        )}
       </section>
-      <div className="fixed inset-x-0 bottom-[68px] z-40 border-t border-border bg-surface/95 px-3 py-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] backdrop-blur md:hidden">
-        <div className="grid grid-cols-[minmax(0,1fr)_112px] gap-2">
-          <fieldset className="min-w-0">
-            <legend className="mb-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-muted">
-              Page status
-            </legend>
-            <div className="grid grid-cols-3 gap-1 rounded-xl border border-border bg-background p-1">
-              <button
-                aria-pressed={!page || page.status === "DRAFT"}
-                className={`min-h-9 rounded-lg px-1 text-[10px] font-semibold ${
-                  !page || page.status === "DRAFT"
-                    ? "bg-foreground text-background"
-                    : "text-muted"
+      <div className="fixed inset-x-0 bottom-[calc(68px+env(safe-area-inset-bottom))] z-40 border-t border-border bg-surface/95 px-3 py-2 backdrop-blur md:hidden">
+        <div className="mx-auto grid max-w-screen-2xl gap-2">
+          <div className="flex items-center justify-between gap-3">
+            <p
+              aria-live="polite"
+              className="flex min-w-0 items-center gap-2 truncate text-xs font-semibold"
+            >
+              <span
+                aria-hidden="true"
+                className={`size-2 shrink-0 rounded-full ${
+                  hasUnsavedChanges
+                    ? "bg-amber-500"
+                    : hasDraft
+                      ? "bg-emerald-500"
+                      : "bg-muted"
                 }`}
-                disabled={isSaving || isPublishing}
-                type="button"
-                onClick={() => void handleSave()}
-              >
-                Draft
-              </button>
-              <button
-                aria-pressed={page?.status === "PUBLISHED"}
-                className={`min-h-9 rounded-lg px-1 text-[10px] font-semibold ${
-                  page?.status === "PUBLISHED"
-                    ? "bg-foreground text-background"
-                    : "text-muted"
-                }`}
-                disabled={!canPublish || isSaving || isPublishing}
-                type="button"
-                onClick={() => void handlePublish()}
-              >
-                Publish
-              </button>
-              <button
-                aria-pressed={page?.status === "ARCHIVED"}
-                className={`min-h-9 rounded-lg px-1 text-[10px] font-semibold ${
-                  page?.status === "ARCHIVED"
-                    ? "bg-foreground text-background"
-                    : "text-muted"
-                }`}
-                disabled={isSaving || isPublishing}
-                type="button"
-                onClick={() => {
-                  if (page?.status === "ARCHIVED") {
-                    void handleRepublish();
-                  } else if (page) {
-                    void handleArchive();
-                  }
-                }}
-              >
-                {page?.status === "ARCHIVED" ? "Restore" : "Archive"}
-              </button>
+              />
+              <span className="truncate">{saveStateLabel}</span>
+            </p>
+            <span className="shrink-0 rounded-full border border-border bg-background px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-muted">
+              {page ? statusLabel(page.status) : "new"}
+            </span>
+          </div>
+          <div className="grid grid-cols-2 gap-2">
+            <button
+              className="min-h-11 rounded-xl border border-border px-3 text-sm font-semibold transition-colors hover:bg-background disabled:opacity-50"
+              disabled={!hasUnsavedChanges || isSaving || isPublishing}
+              onClick={() => void handleSave()}
+              type="button"
+            >
+              {isSaving ? "Saving…" : "Save draft"}
+            </button>
+            <button
+              className="min-h-11 rounded-xl bg-foreground px-3 text-sm font-semibold text-background transition-opacity hover:opacity-85 disabled:opacity-50"
+              disabled={!canPublish || isSaving || isPublishing}
+              onClick={() => void handlePublish()}
+              type="button"
+            >
+              {isPublishing ? "Publishing…" : "Publish"}
+            </button>
+          </div>
+          {(hasLiveRevision && hasDraft) ||
+          (page?.status === "PUBLISHED" && !isSystemPage) ||
+          (page?.status === "ARCHIVED" && !isSystemPage) ? (
+            <div className="flex flex-wrap gap-2">
+              {hasLiveRevision && hasDraft && (
+                <button
+                  className="min-h-9 rounded-lg border border-border px-3 text-xs font-medium text-red-600 transition-colors hover:bg-red-500/5 disabled:opacity-50"
+                  disabled={isSaving || isPublishing}
+                  onClick={() => void handleDiscard()}
+                  type="button"
+                >
+                  Discard draft
+                </button>
+              )}
+              {page?.status === "PUBLISHED" && !isSystemPage && (
+                <button
+                  className="min-h-9 rounded-lg border border-border px-3 text-xs font-medium text-muted transition-colors hover:bg-background disabled:opacity-50"
+                  disabled={isSaving || isPublishing}
+                  onClick={() => void handleArchive()}
+                  type="button"
+                >
+                  Archive
+                </button>
+              )}
+              {page?.status === "ARCHIVED" && !isSystemPage && (
+                <button
+                  className="min-h-9 rounded-lg border border-border px-3 text-xs font-medium transition-colors hover:bg-background disabled:opacity-50"
+                  disabled={isSaving || isPublishing}
+                  onClick={() => void handleRepublish()}
+                  type="button"
+                >
+                  Republish
+                </button>
+              )}
             </div>
-          </fieldset>
-          <button
-            className="mt-[18px] min-h-11 rounded-xl bg-foreground px-3 text-sm font-semibold text-background disabled:cursor-not-allowed disabled:opacity-50"
-            disabled={isSaving || isPublishing}
-            type="button"
-            onClick={() => void handleSave()}
-          >
-            {isSaving ? "Saving…" : "Save"}
-          </button>
+          ) : null}
         </div>
       </div>
       <PagePreviewDialog

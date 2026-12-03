@@ -883,19 +883,27 @@ export function PageComposer({
       aria-labelledby="page-composition-heading"
       className="rounded-2xl border border-border bg-surface p-4 sm:p-6"
     >
-      <header className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-wide text-muted">
-            Build the page
-          </p>
-          <h2 className="mt-1 text-xl font-semibold" id="page-composition-heading">
-            Page composition
-          </h2>
-          <p className="mt-1 max-w-2xl text-sm leading-6 text-muted">
-            {isAboutPage
-              ? "About pages follow a profile story: introduction, writing, work, then skills."
-              : "Arrange sections in reading order. Edit a section to shape its content and presentation."}
-          </p>
+      <header className="flex flex-wrap items-start justify-between gap-3">
+        <div className="flex min-w-0 items-start gap-3">
+          <span
+            aria-hidden="true"
+            className="grid size-9 shrink-0 place-items-center rounded-xl bg-background font-mono text-xs font-semibold text-muted"
+          >
+            02
+          </span>
+          <div className="min-w-0">
+            <p className="text-xs font-semibold uppercase tracking-wide text-muted">
+              Build the page
+            </p>
+            <h2 className="mt-1 text-xl font-semibold" id="page-composition-heading">
+              Page composition
+            </h2>
+            <p className="mt-1 max-w-2xl text-sm leading-6 text-muted">
+              {isAboutPage
+                ? "About pages follow a profile story: introduction, writing, work, then skills."
+                : "Arrange sections in reading order. Edit a section to shape its content and presentation."}
+            </p>
+          </div>
         </div>
         <span className="rounded-full border border-border bg-background px-3 py-1.5 text-xs font-semibold text-muted">
           {sections.length} {sections.length === 1 ? "section" : "sections"}
