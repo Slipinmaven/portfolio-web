@@ -2,11 +2,12 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
 
 import {
   deleteMedia,
   listMediaUsages,
+  replaceMedia,
   updateMedia,
   type MediaItem,
   type MediaUsage,
@@ -35,13 +36,16 @@ export function MediaDetailsPanel({
   const [isSaving, setIsSaving] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [isReplacing, setIsReplacing] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
-  const contentPreview = useAdminMediaAsset(media.id, "content");
+  const replacementInputRef = useRef<HTMLInputElement>(null);
+  const contentPreview = useAdminMediaAsset(media.id, "content", media.updated_at);
   const role = useAdminRole();
   const posterPreview = useAdminMediaAsset(
     media.id,
     media.poster_url ? "poster" : null,
+    media.updated_at,
   );
 
   useEffect(() => {
@@ -91,6 +95,28 @@ export function MediaDetailsPanel({
       );
     } finally {
       setIsSaving(false);
+    }
+  }
+
+  async function handleReplacement(event: ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    setIsReplacing(true);
+    setError(null);
+    setMessage(null);
+    try {
+      const updated = await replaceMedia(media.id, file);
+      onUpdated(updated);
+      setMessage("The image was replaced everywhere it is used.");
+    } catch (replacementError: unknown) {
+      setError(
+        replacementError instanceof Error
+          ? replacementError.message
+          : "Unable to replace this image.",
+      );
+    } finally {
+      setIsReplacing(false);
+      event.target.value = "";
     }
   }
 
@@ -184,6 +210,26 @@ export function MediaDetailsPanel({
           </p>
         )}
       </div>
+
+      {media.kind === "IMAGE" && (
+        <div className="mt-3">
+          <input
+            ref={replacementInputRef}
+            accept=".jpg,.jpeg,.png,.webp,.gif"
+            className="sr-only"
+            type="file"
+            onChange={(event) => void handleReplacement(event)}
+          />
+          <button
+            className="min-h-11 rounded-full border border-border px-4 py-2 text-sm font-medium transition-colors hover:bg-background disabled:cursor-not-allowed disabled:opacity-50"
+            disabled={isReplacing}
+            type="button"
+            onClick={() => replacementInputRef.current?.click()}
+          >
+            {isReplacing ? "Replacing…" : "Replace image"}
+          </button>
+        </div>
+      )}
 
       <dl className="mt-4 grid grid-cols-2 gap-3 rounded-xl bg-background p-3 text-xs">
         <div>

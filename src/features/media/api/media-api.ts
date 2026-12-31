@@ -455,6 +455,22 @@ export async function updateMedia(
   return assertMediaItem(await response.json());
 }
 
+export async function replaceMedia(
+  mediaId: string,
+  file: File,
+): Promise<MediaItem> {
+  const body = new FormData();
+  body.set("file", file);
+  const response = await authenticatedRequest(
+    `/api/v1/media/admin/${encodeURIComponent(mediaId)}/replace`,
+    {
+      method: "POST",
+      body,
+    },
+  );
+  return assertMediaItem(await response.json());
+}
+
 export async function deleteMedia(mediaId: string): Promise<void> {
   await authenticatedRequest(
     `/api/v1/media/admin/${encodeURIComponent(mediaId)}`,

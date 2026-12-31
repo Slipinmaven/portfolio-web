@@ -20,8 +20,9 @@ type StoredAssetState = {
 export function useAdminMediaAsset(
   mediaId: string,
   assetType: AdminMediaAssetType | null,
+  revision?: string,
 ): AdminMediaAssetState {
-  const requestId = `${mediaId}:${assetType ?? "disabled"}`;
+  const requestId = `${mediaId}:${assetType ?? "disabled"}:${revision ?? ""}`;
   const [storedState, setStoredState] = useState<StoredAssetState>({
     requestId,
     state: assetType ? { status: "loading" } : { status: "disabled" },
@@ -62,7 +63,7 @@ export function useAdminMediaAsset(
       controller.abort();
       if (objectUrl) URL.revokeObjectURL(objectUrl);
     };
-  }, [assetType, mediaId, requestId]);
+  }, [assetType, mediaId, requestId, revision]);
 
   if (!assetType) return { status: "disabled" };
   if (storedState.requestId !== requestId) return { status: "loading" };
