@@ -1,10 +1,21 @@
 export type PageStatus = "DRAFT" | "PUBLISHED" | "ARCHIVED";
 export type PageRevisionState = "DRAFT" | "PUBLISHED" | "SUPERSEDED";
 
+export const PAGE_LISTING_ROUTES = [
+  { route_key: "PROJECTS", label: "Projects", href: "/projects" },
+  { route_key: "ARTICLES", label: "Articles", href: "/articles" },
+  { route_key: "NOTES", label: "Notes", href: "/notes" },
+  { route_key: "RESOURCES", label: "Resources", href: "/resources" },
+] as const;
+
+export type ListingRouteKey =
+  (typeof PAGE_LISTING_ROUTES)[number]["route_key"];
+
 export type PageLinkTarget =
   | { type: "PAGE"; id: string }
   | { type: "PROJECT"; id: string }
-  | { type: "POST"; id: string };
+  | { type: "POST"; id: string }
+  | { type: "ROUTE"; route_key: ListingRouteKey };
 
 export type HeroBlock = {
   id: string;
@@ -199,8 +210,13 @@ function isNullableString(value: unknown): value is string | null {
 }
 
 function isPageLinkTarget(value: unknown): value is PageLinkTarget {
+  if (!isRecord(value)) return false;
+  if (value.type === "ROUTE") {
+    return PAGE_LISTING_ROUTES.some(
+      (route) => route.route_key === value.route_key,
+    );
+  }
   return (
-    isRecord(value) &&
     typeof value.id === "string" &&
     (value.type === "PAGE" ||
       value.type === "PROJECT" ||

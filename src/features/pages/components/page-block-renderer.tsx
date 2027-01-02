@@ -11,6 +11,7 @@ import type { MediaItem } from "@/features/media/api/media-api";
 import { mediaAssetUrl } from "@/features/media/api/media-api";
 import { useAdminMediaAsset } from "@/features/media/hooks/use-admin-media-asset";
 import {
+  PAGE_LISTING_ROUTES,
   SKILL_PROFICIENCY_LABELS,
   SKILL_PROFICIENCY_OPTIONS,
   type PageBlock,
@@ -69,6 +70,13 @@ function targetHref(
         candidate.id === target.id && candidate.status === "PUBLISHED",
     );
     return project ? `/projects/${encodeURIComponent(project.slug)}` : null;
+  }
+  if (target.type === "ROUTE") {
+    return (
+      PAGE_LISTING_ROUTES.find(
+        (route) => route.route_key === target.route_key,
+      )?.href ?? null
+    );
   }
   const post = posts.find(
     (candidate) =>

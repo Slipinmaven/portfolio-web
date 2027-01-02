@@ -11,11 +11,12 @@ import {
 import { MediaUploadForm } from "@/features/media/components/media-upload-form";
 import { useAdminMediaAsset } from "@/features/media/hooks/use-admin-media-asset";
 import type { ProjectSummary } from "@/features/projects/api/projects-api";
-import type {
-  PageBlock,
-  PageLinkTarget,
-  PageSummary,
-  SkillsBlock,
+import {
+  PAGE_LISTING_ROUTES,
+  type PageBlock,
+  type PageLinkTarget,
+  type PageSummary,
+  type SkillsBlock,
 } from "@/features/pages/api/page-types";
 import {
   SKILL_PROFICIENCY_LABELS,
@@ -30,6 +31,12 @@ type LinkOption = {
   target: PageLinkTarget;
   label: string;
 };
+
+function linkTargetKey(target: PageLinkTarget): string {
+  return target.type === "ROUTE"
+    ? `ROUTE:${target.route_key}`
+    : `${target.type}:${target.id}`;
+}
 
 const BLOCK_CHOICES: ReadonlyArray<{
   type: PageBlock["type"];
@@ -90,6 +97,11 @@ function linkOptions(
         target: { type: "POST" as const, id: post.id },
         label: `${post.kind === "ARTICLE" ? "Article" : "Note"}: ${post.title}`,
       })),
+    ...PAGE_LISTING_ROUTES.map((route) => ({
+      key: `ROUTE:${route.route_key}`,
+      target: { type: "ROUTE" as const, route_key: route.route_key },
+      label: `Listing: ${route.label} (${route.href})`,
+    })),
   ];
 }
 
@@ -1178,7 +1190,7 @@ export function PageComposer({
                                 },
                               });
                             }}
-                            value={`${editingBlock.button.link_target.type}:${editingBlock.button.link_target.id}`}
+                            value={linkTargetKey(editingBlock.button.link_target)}
                           >
                             {targets.map((target) => (
                               <option key={target.key} value={target.key}>
@@ -1188,10 +1200,10 @@ export function PageComposer({
                             {!targets.some(
                               (target) =>
                                 target.key ===
-                                `${editingBlock.button!.link_target.type}:${editingBlock.button!.link_target.id}`,
+                                linkTargetKey(editingBlock.button!.link_target),
                             ) && (
                               <option
-                                value={`${editingBlock.button.link_target.type}:${editingBlock.button.link_target.id}`}
+                                value={linkTargetKey(editingBlock.button.link_target)}
                               >
                                 Unavailable destination
                               </option>
